@@ -313,6 +313,11 @@
     .graphics-grid .card:hover .media::after { opacity: 1; transform: scale(1); }
     .media video { background: var(--soft); object-fit: contain; }
     #ai-videos-grid .media.video { aspect-ratio: 9 / 16; }
+    #ai-videos-grid .note {
+      display: block;
+      overflow: visible;
+      -webkit-line-clamp: unset;
+    }
     #ai-videos-grid .card:nth-child(2) .media {
       background: #17120f;
       isolation: isolate;
@@ -1333,11 +1338,11 @@
     ];
 
     const aiVideos = [
-      { title: "AI Video 01", platform: "AI-generated", note: "AI-generated video sample.", url: "AI generated Video/aivid1.mp4", thumb: "" },
-      { title: "AI Video 02", platform: "AI-generated", note: "AI-generated video sample.", url: "AI generated Video/aivid2.mp4", thumb: "AI generated Video/aivid2-cover.jpg" },
-      { title: "AI Video 03", platform: "AI-generated", note: "AI-generated video sample.", url: "AI generated Video/aivid3.mp4", thumb: "" },
-      { title: "AI Video 04", platform: "AI-generated", note: "AI-generated video sample.", url: "AI generated Video/aivid4.mp4", thumb: "" },
-      { title: "AI Video 05", platform: "AI-generated", note: "AI-generated video sample.", url: "AI generated Video/aivid5.mp4", thumb: "" }
+      { title: "AI Video 01", platform: "AI-generated", note: "Create a polished vertical skincare campaign: a woman gently applies cream to her cheek, followed by close-up shots of an SPF 50 rice-water and niacinamide sunscreen tube against cool water textures and a bright marble vanity. Use soft daylight, clean blue-white tones, and smooth beauty-ad transitions.", url: "AI generated Video/aivid1.mp4", thumb: "" },
+      { title: "AI Video 02", platform: "AI-generated", note: "Create a refined skincare serum campaign in a sunlit modern bathroom. Show a woman presenting a dropper bottle, dispensing serum onto her palm, applying it to her face, then finish with a product still life beside folded towels and greenery. Use warm natural light, stone textures, and smooth close-up transitions.", url: "AI generated Video/aivid2.mp4", thumb: "AI generated Video/aivid2-cover.jpg" },
+      { title: "AI Video 03", platform: "AI-generated", note: "Create a casual vertical UGC-style wellness drink promo in a bright home. A friendly woman introduces a green beverage can beside a phone on a tripod, holds it toward the camera, gestures while speaking, and ends with a smiling product pose. Keep the pacing natural and the room softly lit by daylight.", url: "AI generated Video/aivid3.mp4", thumb: "" },
+      { title: "AI Video 04", platform: "AI-generated", note: "Create an editorial makeup tutorial in close-up: a woman blends complexion makeup with a pink sponge, applies mascara, and shapes her brows with a pencil. Highlight natural freckles and luminous skin with flattering soft light, warm neutral tones, and clean transitions between steps.", url: "AI generated Video/aivid4.mp4", thumb: "" },
+      { title: "AI Video 05", platform: "AI-generated", note: "Create a polished lipstick campaign in blush pink. Show a close-up of a woman applying rosy lipstick, then reveal her finished look beside a sleek silver lipstick against a glossy pink backdrop. Emphasize rich color payoff and fuller-looking lips with soft studio lighting and elegant transitions.", url: "AI generated Video/aivid5.mp4", thumb: "" }
     ];
 
 
