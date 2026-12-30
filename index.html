@@ -1409,12 +1409,9 @@
       const mediaUrl = video ? safeMediaUrl(fileVideo || item.url) : "";
       const isEmbeddedVideo = /^data:video\/mp4;base64,/i.test(mediaUrl);
       const isDirectVideo = Boolean(mediaUrl && (isEmbeddedVideo || /\.(mp4|webm|mov|m4v)$/i.test(new URL(mediaUrl).pathname)));
-      const localFilePreview = video && window.location.protocol === "file:" && !isEmbeddedVideo;
       const link = safeExternalUrl(item.url) || (video ? (isDirectVideo ? mediaFileUrl : "") : thumb);
-      const preview = isDirectVideo && localFilePreview
-        ? `<a class="media-placeholder file-video-link" href="${escapeHTML(mediaUrl)}" aria-label="Open and play ${escapeHTML(item.title)} video">${playIcon()}<span class="placeholder-label">Click to open and play video</span></a>`
-        : isDirectVideo
-        ? `<video controls playsinline preload="metadata"${thumb ? ` poster="${escapeHTML(thumb)}"` : ""} aria-label="${escapeHTML(item.title)}"><source src="${escapeHTML(mediaUrl)}" type="video/mp4">Your browser does not support video playback.</video>`
+      const preview = isDirectVideo
+        ? `<video controls autoplay muted loop playsinline preload="metadata"${thumb ? ` poster="${escapeHTML(thumb)}"` : ""} aria-label="${escapeHTML(item.title)}"><source src="${escapeHTML(mediaUrl)}" type="video/mp4">Your browser does not support video playback.</video>`
         : thumb
           ? `<img src="${escapeHTML(thumb)}" alt="${escapeHTML(item.title)} preview" loading="lazy">`
           : `<div class="media-placeholder">${video ? playIcon() : ""}<span class="placeholder-label">${video ? "Video preview" : "Add image"}</span></div>`;
@@ -1422,7 +1419,7 @@
         ? `<span class="badge ai-badge">AI-generated ${video ? "video" : "graphic"}</span>`
         : "";
       const action = link
-        ? `<a class="link-action" href="${escapeHTML(link)}" target="${localFilePreview ? "_self" : "_blank"}" rel="noopener noreferrer">${video ? (ai ? "Open video" : "Watch reel") : "View design"}</a>`
+        ? `<a class="link-action" href="${escapeHTML(link)}" target="_blank" rel="noopener noreferrer">${video ? (ai ? "Open video" : "Watch reel") : "View design"}</a>`
         : '<span class="link-pending">Link to be added</span>';
       const noteLabel = ai && video ? "Prompt / concept" : ai ? "Prompt used" : "";
       const noteText = noteLabel
@@ -1495,6 +1492,37 @@
     renderCards("graphics-grid", graphics, "image");
     renderCards("ai-videos-grid", aiVideos, "video", true);
     renderCards("ai-graphics-grid", aiGraphics, "image", true);
+
+    const portfolioVideos = document.querySelectorAll("video[autoplay]");
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (prefersReducedMotion) {
+      portfolioVideos.forEach(video => {
+        video.removeAttribute("autoplay");
+        video.pause();
+      });
+    } else if ("IntersectionObserver" in window) {
+      const videoObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          const video = entry.target;
+          if (entry.isIntersecting) {
+            video.play().catch(() => {
+              video.controls = true;
+            });
+          } else {
+            video.pause();
+          }
+        });
+      }, { rootMargin: "100px 0px", threshold: 0.35 });
+
+      portfolioVideos.forEach(video => videoObserver.observe(video));
+    } else {
+      portfolioVideos.forEach(video => {
+        video.play().catch(() => {
+          video.controls = true;
+        });
+      });
+    }
 
     document.getElementById("copy-grid").innerHTML = copySamples.map(renderCopyCard).join("");
     document.getElementById("portfolio-stats").innerHTML = [
